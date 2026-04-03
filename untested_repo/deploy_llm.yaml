@@ -1,0 +1,18 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: measure1
+  namespace: serverless
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/window: 100s
+    spec:
+      containers:
+      - image: docker.io/kienkauko/llm_app:v2@sha256:d61827cbccac2cccd33fee7acf8b0779939f63f3afc3590abb480f3bc8cac709
+        ports:
+        - containerPort: 8000
+      nodeSelector:
+        kubernetes.io/hostname: cloud
+      timeoutSeconds: 600

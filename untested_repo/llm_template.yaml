@@ -1,0 +1,18 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: measure1
+  namespace: serverless
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/window: 100s
+    spec:
+      timeoutSeconds: 900
+      containers:
+      - image: 
+        ports:
+        - containerPort: 8000      # reserves 3 vCPU cores
+      nodeSelector:
+        kubernetes.io/hostname: ubuntu

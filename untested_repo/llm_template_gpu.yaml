@@ -1,0 +1,20 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: measure1
+  namespace: serverless
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/window: 100s
+    spec:
+      containers:
+      - image: docker.io/kienkauko/llm_app:v2-gpu@sha256:b31690d2319227673d5e977307da3689b2433753df2b5ca5526150f262d9bdce
+        ports:
+        - containerPort: 8000
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+      nodeSelector:
+        kubernetes.io/hostname: cloud

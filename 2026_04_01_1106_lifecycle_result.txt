@@ -1,0 +1,29 @@
+Resource file : ../data/lifecycle/resource/2026_04_01_1106_lifecycle_resource.csv
+Timestamps    : ../data/lifecycle/timestamps/2026_04_01_1106_timedata.csv
+Exclude null  : True
+Total reps    : 100
+
+── null (100 reps) ──
+  CPU   (%):  mean=0.69  std=0.04
+  RAM   (%):  mean=11.70  std=0.07
+  RAM  (MB):  mean=3747.26  std=23.83
+  Duration :  mean=30.02s  std=0.01s
+
+── null_to_warm_cpu (100 reps) ──
+  CPU   (%):  mean=5.72  std=0.16
+  RAM   (%):  mean=2.03  std=0.06
+  RAM  (MB):  mean=650.62  std=19.76
+  Duration :  mean=11.03s  std=0.00s
+
+── warm_cpu (100 reps) ──
+  CPU   (%):  mean=-0.01  std=0.12
+  RAM   (%):  mean=3.18  std=0.16
+  RAM  (MB):  mean=1019.29  std=52.04
+  Duration :  mean=30.02s  std=0.01s
+
+── active (100 reps) ──
+  CPU   (%):  mean=6.50  std=0.56
+  RAM   (%):  mean=3.16  std=0.28
+  RAM  (MB):  mean=1012.09  std=87.76
+  Duration :  mean=1.76s  std=0.44s
+
