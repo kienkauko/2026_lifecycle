@@ -1,0 +1,5 @@
+__pycache__/
+./applications/yolo/yolov5n.pt
+./applications/yolo/yolov5m.pt
+./applications/yolo/yolov5l.pt
+./applications/yolo/yolov5x.pt
