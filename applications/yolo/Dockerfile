@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y \
     tini \
     procps \
     git \
+    wget \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
@@ -33,9 +34,13 @@ RUN pip install --no-cache-dir -r /app/ultralytics/yolov5/requirements.txt
 # Default model weights file used by main.py
 # ENV YOLO_MODEL=yolov5m.pt
 
-# Copy all app files
+# Download YOLOv5 model weights
+RUN for size in n m l x; do \
+        wget -q https://github.com/ultralytics/yolov5/releases/download/v7.0/yolov5${size}.pt; \
+    done
+
+# Copy app files
 COPY main.py .
-COPY yolov5*.pt .
 
 # Expose port
 EXPOSE 8080
